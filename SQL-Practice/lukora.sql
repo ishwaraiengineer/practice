@@ -269,4 +269,44 @@ SET
      and city in ('delhi','mumbai','banglore') and (first_name like 'a%' or first_name like 's%')
      order by salary desc;
     
+    select  sum(salary) as total_salary from employee;
     
+    select department, sum(salary) as total_salary from employee
+    group by department;
+    
+    select avg(salary) from employee;
+    
+    select min(salary)  as  lowest_salary , max(salary) as high_salary from employee;
+    
+    select department, avg(salary) from employee 
+    group by department;
+    
+    
+    select  department, count(*) as total_employee, sum(salary) as total_salary, avg(salary) as avg_salary from employee
+    group by department;
+    
+    
+    select department, sum(salary) as total_salary  from employee
+    group by department
+    having sum(salary) > 500000;
+    
+    select department ,count(*) as total_employee ,avg(salary) as avg_salary from employee
+    
+    group by department
+    having avg(salary) > 50000 and count(*) >5;
+    
+    select city,  department , count(*) as total_employee from employee
+    where city in ('delhi')
+    group by department ,city 
+    having count(*) > 3;
+    
+    
+select department , max(salary) as MAx_salary from employee
+group by department
+having max(salary) > 80000;
+
+select department ,count(*) as total_employee, max(salary) as MAx_salary , avg(Salary) as avg_salary from employee
+group by department
+having max(salary) > 80000 and count(*) > 5 and avg(Salary) > 50000;
+
+
