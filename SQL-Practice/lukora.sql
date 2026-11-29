@@ -240,4 +240,33 @@ SET
     
     select count(distinct department) from employee;
     
+    select distinct department, first_name from employee
+    order by department asc;
+    
+    select employee_id,first_name,department,salary from employee
+    order by department asc , salary desc;
+    
+    select employee_id,first_name,department,salary,city from employee
+    order by department asc , salary desc , city asc,first_name asc;
+    
+    select employee_id , first_name , department, salary from employee
+    where department in ('it','hr','finance') and  salary between 40000 and 80000
+    order by salary asc,first_name asc;
+    
+    
+    select employee_id,first_name,salary,department,city from employee
+    where department in ('it','hr','finance') and salary between 40000 AND 80000
+    and city not in ('mumbai')
+    order by department asc, salary desc;
+    
+    SELECT employee_id,first_name,department,salary ,city from employee
+    where (department = 'it' or department = 'finance') and salary > 50000
+    and city not in ('mumbai','delhi')
+    order by salary desc;
+    
+    select employee_id ,first_name,salary,department,city from employee
+     where department in ('it','sales','finance') and salary between 40000 and 90000 
+     and city in ('delhi','mumbai','banglore') and (first_name like 'a%' or first_name like 's%')
+     order by salary desc;
+    
     
