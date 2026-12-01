@@ -309,4 +309,43 @@ select department ,count(*) as total_employee, max(salary) as MAx_salary , avg(S
 group by department
 having max(salary) > 80000 and count(*) > 5 and avg(Salary) > 50000;
 
+SELECT
+    CASE
+        WHEN salary >= 70000 THEN 'High Salary'
+        WHEN salary >= 40000 THEN 'Medium Salary'
+        ELSE 'Low Salary'
+    END AS salary_category,
+    COUNT(*) AS total_employees
+FROM employee
+GROUP BY salary_category
+ORDER BY total_employees DESC;
+
+
+SELECT
+    CASE
+        WHEN salary >= 70000 THEN 'High Salary'
+        WHEN salary >= 40000 THEN 'Medium Salary'
+        ELSE 'Low Salary'
+    END AS salary_category,
+    COUNT(*) AS total_employees
+FROM employee
+GROUP BY salary_category
+HAVING COUNT(*) > 10;
+
+
+
+SELECT
+    CASE
+        WHEN salary >= 70000 THEN 'High Salary'
+        WHEN salary >= 40000 THEN 'Medium Salary'
+        ELSE 'Low Salary'
+    END AS salary_category,
+    SUM(salary) AS total_salary
+FROM employee
+GROUP BY salary_category;
+
+
+
+
+
 
