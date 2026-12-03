@@ -345,6 +345,18 @@ FROM employee
 GROUP BY salary_category;
 
 
+SELECT
+    CASE
+        WHEN salary >= 70000 THEN 'High Salary'
+        WHEN salary >= 40000 THEN 'Medium Salary'
+        ELSE 'Low Salary'
+    END AS salary_category,
+    SUM(salary) AS total_salary
+FROM employee
+GROUP BY salary_category;
+
+
+
 
 
 
